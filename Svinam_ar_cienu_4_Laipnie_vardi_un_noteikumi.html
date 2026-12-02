@@ -72,7 +72,7 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
 #info h3{font-family:Candara,Aptos,sans-serif;color:var(--zils);font-size:30px;margin:14px 0 6px}
 #info p,#info li{margin-bottom:6px}
 #info ul,#info ol{padding-left:28px}
-#info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:20px;padding:8px 22px;font-size:22px;font-weight:700;cursor:pointer}
+#info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:24px;padding:8px 24px;min-height:52px;font-size:22px;font-weight:700;cursor:pointer}
 .shake{animation:sh .4s}
 @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -113,7 +113,8 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
 .pk.own{font-size:23px;padding-right:30px}
 .pk.on{border-color:var(--zils);background:#FBF0EC}
 .pk.on::after{content:"✓";position:absolute;right:10px;bottom:6px;font-size:26px;color:var(--zals)}
-.pk .del{position:absolute;right:6px;top:4px;font-size:22px;color:#6F6A66;background:none;border:none;cursor:pointer}
+.pk .del{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;font-size:22px;color:#6F6A66;background:#F3EADB;border:none;cursor:pointer}
+.pk.own{padding-right:56px}
 #ownRow{display:flex;gap:14px;margin-top:16px;align-items:center}
 #ownRow input{height:64px;border:4px solid #D9CDBD;border-radius:16px;padding:0 18px;font:700 28px Candara,Aptos,sans-serif;color:#222;background:#fff}
 #ownRule{flex:1}#className{width:260px}

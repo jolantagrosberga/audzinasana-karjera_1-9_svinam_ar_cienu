@@ -30,6 +30,13 @@ button{font-family:Candara,Aptos,"Segoe UI",Arial,sans-serif}
 #tabs button.on{background:var(--zelts);border-color:var(--zelts);color:#3a0f17}
 #infoBtn{background:#fff;color:var(--zils);border:none;border-radius:24px;padding:10px 20px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #top.home #tabs{visibility:hidden}
+/* tāfelei piemēroti pieskāriena laukumi (≥44 px arī pie 1280×720) */
+#tabs button{height:56px}
+#infoBtn{min-height:58px}
+#fsBtn{min-height:58px}
+.btn{min-height:56px}
+#again{min-height:56px;padding:8px 20px}
+.btn.arm,.navb.arm{background:#B3261E!important;color:#fff!important}
 #bottom{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;gap:18px;padding:0 24px;background:var(--gaiss);z-index:3}
 .navb{background:var(--oranzs);color:#fff;border:none;border-radius:40px;padding:12px 30px;font:700 26px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #homeB.hide{visibility:hidden}
@@ -99,11 +106,11 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 #info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:20px;padding:8px 22px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer}
 #info a{color:var(--oranzs)}
 /* komandas un punkti (kopīgi) */
-.teams{display:flex;gap:12px;align-items:center}
-.team{display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
+.teams{display:flex;gap:10px;align-items:center}
+.team{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
 .team.on{border-color:var(--zils);background:#FBF0EC;transform:translateY(-3px);box-shadow:0 6px 14px rgba(107,29,42,.18)}
 .team .pt{min-width:48px;text-align:center;font-size:34px;color:var(--zils)}
-.team button{width:38px;height:38px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 24px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
+.team button{flex-shrink:0;min-width:56px;width:56px;height:56px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 30px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
 .dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
 
 
@@ -178,7 +185,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 
   <section class="sec" id="s1">
     <div class="qtop"><div class="lead">Izvēlieties kartīti un pieskarieties ailei, kurā tā der. Vai jums pie galda sanāca tāpat?</div>
-      <button class="btn or" onclick="showAll2()">Parādīt visas atbildes</button><button class="btn" onclick="build2()">No jauna</button></div>
+      <button class="btn or" onclick="showAll2()">Parādīt visas atbildes</button><button class="btn" onclick="confirmTap(this,build2,done2>0)">No jauna</button></div>
     <div id="cols">
       <div class="col" data-c="0"><div class="ct">Pirms sākuma</div><div class="ci"></div></div>
       <div class="col" data-c="1"><div class="ct">Izrādes laikā</div><div class="ci"></div></div>
@@ -192,7 +199,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
     <div id="detTop">
       <div class="lead" style="margin:0;flex:1">5.a klase dodas uz teātri. Kurās kartītēs kāds uzvedas nepieklājīgi? Pirms pieskaraties kartītei, pastāstiet, kā būtu pareizi!</div>
       <div id="detCnt">Kļūdas: <b id="detN">0</b> no <span id="detT"></span></div>
-      <button class="btn" onclick="resetDet()">No jauna</button>
+      <button class="btn" onclick="confirmTap(this,resetDet,$$('.dc.bad,.dc.good').length>0)">No jauna</button>
     </div>
     <div id="detGrid"></div>
   </section>
@@ -230,6 +237,9 @@ function show(id,name){curSec=id;$$('.sec').forEach(s=>s.classList.toggle('on',s
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
   $('#secName').textContent=id==='s0'?'':(name||($$('#tabs button').find(b=>b.dataset.s===id)||{}).textContent||TOOLNAME);
   if(id==='s0')openCurtain();}
+function confirmTap(btn,fn,need,label){/* divu pieskārienu apstiprinājums, lai klases priekšā nejauši nenodzēš darbu */
+  if(need&&!btn._arm){btn._arm=1;btn._t=btn.textContent;btn.textContent=label||'Tiešām? Pieskaries vēlreiz';btn.classList.add('arm');btn._tm=setTimeout(()=>{btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');},3000);return;}
+  if(btn._arm){clearTimeout(btn._tm);btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');}fn();}
 function startTool(){const f=$$('#tabs button')[0];show(f?f.dataset.s:'s1');}
 function goHome(){show('s0');}
 function showInfo(v){$('#info').classList.toggle('on',v);}

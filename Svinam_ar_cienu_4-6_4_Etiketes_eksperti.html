@@ -30,6 +30,13 @@ button{font-family:Candara,Aptos,"Segoe UI",Arial,sans-serif}
 #tabs button.on{background:var(--zelts);border-color:var(--zelts);color:#3a0f17}
 #infoBtn{background:#fff;color:var(--zils);border:none;border-radius:24px;padding:10px 20px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #top.home #tabs{visibility:hidden}
+/* tāfelei piemēroti pieskāriena laukumi (≥44 px arī pie 1280×720) */
+#tabs button{height:56px}
+#infoBtn{min-height:58px}
+#fsBtn{min-height:58px}
+.btn{min-height:56px}
+#again{min-height:56px;padding:8px 20px}
+.btn.arm,.navb.arm{background:#B3261E!important;color:#fff!important}
 #bottom{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;gap:18px;padding:0 24px;background:var(--gaiss);z-index:3}
 .navb{background:var(--oranzs);color:#fff;border:none;border-radius:40px;padding:12px 30px;font:700 26px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #homeB.hide{visibility:hidden}
@@ -99,11 +106,11 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 #info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:20px;padding:8px 22px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer}
 #info a{color:var(--oranzs)}
 /* komandas un punkti (kopīgi) */
-.teams{display:flex;gap:12px;align-items:center}
-.team{display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
+.teams{display:flex;gap:10px;align-items:center}
+.team{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
 .team.on{border-color:var(--zils);background:#FBF0EC;transform:translateY(-3px);box-shadow:0 6px 14px rgba(107,29,42,.18)}
 .team .pt{min-width:48px;text-align:center;font-size:34px;color:var(--zils)}
-.team button{width:38px;height:38px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 24px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
+.team button{flex-shrink:0;min-width:56px;width:56px;height:56px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 30px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
 .dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
 
 
@@ -122,7 +129,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 .grp .bk .tk{font-size:23px;font-weight:700;color:#2b2224;margin:2px 0 4px}
 .grp .bk ul{font-size:24px;line-height:1.22;color:#2b2224;padding-left:26px;flex:1}
 .grp .vote{display:flex;gap:10px;align-items:center;justify-content:flex-end}
-.grp .vote button{border:3px solid #D9CDBD;background:#fff;border-radius:14px;padding:2px 14px;font:700 27px Candara,Aptos,sans-serif;cursor:pointer;min-width:100px}
+.grp .vote button{border:3px solid #D9CDBD;background:#fff;border-radius:14px;padding:2px 14px;min-height:56px;font:700 27px Candara,Aptos,sans-serif;cursor:pointer;min-width:100px}
 .grp .vote .y{border-color:#2E7D32}.grp .vote .n{border-color:#B3261E}
 .grp .vote .lbl{font-size:21px;color:#6F6A66;font-weight:700;margin-right:auto}
 /* noteikumi */
@@ -242,7 +249,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
     </div>
     <div class="bt2">
       <button class="btn or" onclick="showPoster()">Rādīt plakātu</button>
-      <button class="btn" onclick="clearPick()">Sākt no jauna</button>
+      <button class="btn" onclick="confirmTap(this,clearPick,$$('.pk.on').length>0||$('#className').value!=='')">Sākt no jauna</button>
       <span>Var pievienot līdz četriem saviem noteikumiem.</span>
     </div>
     <div id="poster">
@@ -287,6 +294,9 @@ function show(id,name){curSec=id;$$('.sec').forEach(s=>s.classList.toggle('on',s
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
   $('#secName').textContent=id==='s0'?'':(name||($$('#tabs button').find(b=>b.dataset.s===id)||{}).textContent||TOOLNAME);
   if(id==='s0')openCurtain();}
+function confirmTap(btn,fn,need,label){/* divu pieskārienu apstiprinājums, lai klases priekšā nejauši nenodzēš darbu */
+  if(need&&!btn._arm){btn._arm=1;btn._t=btn.textContent;btn.textContent=label||'Tiešām? Pieskaries vēlreiz';btn.classList.add('arm');btn._tm=setTimeout(()=>{btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');},3000);return;}
+  if(btn._arm){clearTimeout(btn._tm);btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');}fn();}
 function startTool(){const f=$$('#tabs button')[0];show(f?f.dataset.s:'s1');}
 function goHome(){show('s0');}
 function showInfo(v){$('#info').classList.toggle('on',v);}
@@ -356,7 +366,7 @@ function showPoster(){const r=chosen();const box=$('#pstScreen');box.innerHTML='
   box.appendChild(posterEl(r,clsName(),(r.length<=6?40:r.length<=8?36:r.length<=10?32:28)+'px'));$('#poster').classList.add('on');}
 function savePdf(){const r=chosen();const c=clsName();const pa=$('#printArea');pa.innerHTML='';
   pa.appendChild(posterEl(r,c,(r.length<=6?26:r.length<=8?24:r.length<=10?22:20)+'pt'));
-  const old=document.title;document.title='Mūsu klases svētku noteikumi'+(c?' '+c.replace(/\s+/g,'-'):'');window.print();setTimeout(()=>document.title=old,1000);}
+  const old=document.title;const asc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');document.title='Musu-klases-svetku-noteikumi'+(c?'-'+asc(c.replace(/\s*klase$/,'')):'');window.print();setTimeout(()=>document.title=old,1000);}
 function clearPick(){$$('.pk.own').forEach(d=>d.remove());$$('.pk').forEach(d=>d.classList.remove('on'));$('#className').value='';}
 
 openCurtain();

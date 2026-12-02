@@ -30,6 +30,13 @@ button{font-family:Candara,Aptos,"Segoe UI",Arial,sans-serif}
 #tabs button.on{background:var(--zelts);border-color:var(--zelts);color:#3a0f17}
 #infoBtn{background:#fff;color:var(--zils);border:none;border-radius:24px;padding:10px 20px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #top.home #tabs{visibility:hidden}
+/* tāfelei piemēroti pieskāriena laukumi (≥44 px arī pie 1280×720) */
+#tabs button{height:56px}
+#infoBtn{min-height:58px}
+#fsBtn{min-height:58px}
+.btn{min-height:56px}
+#again{min-height:56px;padding:8px 20px}
+.btn.arm,.navb.arm{background:#B3261E!important;color:#fff!important}
 #bottom{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;gap:18px;padding:0 24px;background:var(--gaiss);z-index:3}
 .navb{background:var(--oranzs);color:#fff;border:none;border-radius:40px;padding:12px 30px;font:700 26px Candara,Aptos,sans-serif;cursor:pointer;white-space:nowrap}
 #homeB.hide{visibility:hidden}
@@ -99,20 +106,23 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 #info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:20px;padding:8px 22px;font:700 22px Candara,Aptos,sans-serif;cursor:pointer}
 #info a{color:var(--oranzs)}
 /* komandas un punkti (kopīgi) */
-.teams{display:flex;gap:12px;align-items:center}
-.team{display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
+.teams{display:flex;gap:10px;align-items:center}
+.team{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;border:4px solid #D9CDBD;border-radius:18px;padding:6px 10px 6px 16px;font-size:24px;font-weight:700;color:#2b2224;transition:border-color .2s,transform .2s}
 .team.on{border-color:var(--zils);background:#FBF0EC;transform:translateY(-3px);box-shadow:0 6px 14px rgba(107,29,42,.18)}
 .team .pt{min-width:48px;text-align:center;font-size:34px;color:var(--zils)}
-.team button{width:38px;height:38px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 24px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
+.team button{flex-shrink:0;min-width:56px;width:56px;height:56px;border-radius:50%;border:2px solid #D9CDBD;background:#fff;font:700 30px Candara,sans-serif;color:var(--zils2);cursor:pointer;line-height:1}
 .dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
 
 
 #s1{padding:14px 34px}
-#row1{display:flex;align-items:center;gap:14px;height:66px}
-#row1 .set{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;color:#6F6A66}
-#row1 .set button.n{width:46px;height:46px;border-radius:50%;border:3px solid #D9CDBD;background:#fff;font:700 22px Candara,sans-serif;color:var(--zils);cursor:pointer}
+#row1{display:flex;align-items:center;gap:10px;height:76px}
+#row1 .set{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#6F6A66}
+#row1 .set button.n{width:56px;height:56px;border-radius:50%;border:3px solid #D9CDBD;background:#fff;font:700 22px Candara,sans-serif;color:var(--zils);cursor:pointer}
+#row1 .set button.n.arm{background:#B3261E;border-color:#B3261E;color:#fff}
 #row1 .set button.n.on{background:var(--zils);border-color:var(--zils);color:#fff}
-#row1 .btn{padding:8px 18px;font-size:22px}
+#row1 .btn{padding:8px 18px;font-size:22px;min-width:150px}
+#teams .team{padding:6px 10px}
+.tnum{width:44px;height:44px;border-radius:50%;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 #step{margin:8px 0 8px;min-height:64px;display:flex;align-items:center;gap:16px;background:#fff;border:3px solid #D9CDBD;border-radius:18px;padding:6px 18px;font-size:27px;font-weight:700;color:#2b2224;line-height:1.15}
 #step.act{border-color:var(--zils);background:#FBF0EC}
 #step .mood{display:flex;gap:12px;margin-left:auto}
@@ -183,7 +193,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
       <div class="teams" id="teams"></div>
       <div class="set">Komandas:
         <button class="n" data-n="2">2</button><button class="n" data-n="3">3</button><button class="n" data-n="4">4</button>
-        <button class="btn" onclick="newGame()">No jauna</button></div>
+        <button class="btn" onclick="confirmTap(this,newGame,inProgress(),'Tiešām?')">No jauna</button></div>
     </div>
     <div id="step"></div>
     <div id="tl"></div>
@@ -224,6 +234,9 @@ function show(id,name){curSec=id;$$('.sec').forEach(s=>s.classList.toggle('on',s
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
   $('#secName').textContent=id==='s0'?'':(name||($$('#tabs button').find(b=>b.dataset.s===id)||{}).textContent||TOOLNAME);
   if(id==='s0')openCurtain();}
+function confirmTap(btn,fn,need,label){/* divu pieskārienu apstiprinājums, lai klases priekšā nejauši nenodzēš darbu */
+  if(need&&!btn._arm){btn._arm=1;btn._t=btn.textContent;btn.textContent=label||'Tiešām? Pieskaries vēlreiz';btn.classList.add('arm');btn._tm=setTimeout(()=>{btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');},3000);return;}
+  if(btn._arm){clearTimeout(btn._tm);btn._arm=0;btn.textContent=btn._t;btn.classList.remove('arm');}fn();}
 function startTool(){const f=$$('#tabs button')[0];show(f?f.dataset.s:'s1');}
 function goHome(){show('s0');}
 function showInfo(v){$('#info').classList.toggle('on',v);}
@@ -270,7 +283,7 @@ const TCOL=['#C8A24C','#8E2A38','#6F6A66','#2E7D32'];
 let nT=3,turn=0,pts=[],sel=null,stage=0,done=0;
 function buildTeams(){const t=$('#teams');t.innerHTML='';
   for(let i=0;i<nT;i++){const d=document.createElement('div');d.className='team'+(i===turn?' on':'');
-    d.innerHTML=`<span class="dot" style="background:${TCOL[i]}"></span>${i+1}. komanda <button title="Atņemt punktu">−</button><span class="pt">${pts[i]}</span><button title="Pielikt punktu">+</button>`;
+    d.title=(i+1)+'. komanda';d.innerHTML=`<span class="tnum" style="background:${TCOL[i]}">${i+1}.</span><button title="Atņemt punktu">−</button><span class="pt">${pts[i]}</span><button title="Pielikt punktu">+</button>`;
     const b=d.querySelectorAll('button');b[0].onclick=()=>{pts[i]=Math.max(0,pts[i]-1);buildTeams();};b[1].onclick=()=>{pts[i]++;buildTeams();};t.appendChild(d);}
   $$('#row1 .n').forEach(b=>b.classList.toggle('on',+b.dataset.n===nT));}
 function setStep(h,act){const s=$('#step');s.innerHTML=h;s.classList.toggle('act',!!act);}
@@ -283,7 +296,10 @@ function newGame(){pts=Array(nT).fill(0);turn=0;sel=null;stage=0;done=0;buildTea
     d.onclick=()=>{if(d.classList.contains('done')||stage===2)return;$$('.dk').forEach(k=>k.classList.remove('sel'));d.classList.add('sel');sel={d,x};stage=1;
       $('#tl').classList.add('pick');setStep(`<span>✦ ${x.n}. <b style="color:var(--oranzs)">Kurā mēnesī šī diena ir? Pieskarieties mēnesim!</b></span>`,true);};dk.appendChild(d);});
   idle();$('#m1').classList.remove('on');}
-$$('#row1 .n').forEach(b=>b.onclick=()=>{nT=+b.dataset.n;newGame();});
+function inProgress(){return done>0||stage>0||pts.some(p=>p>0);}
+$$('#row1 .n').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n===nT)return;
+  if(inProgress()&&!b._arm){$$('#row1 .n').forEach(x=>{x._arm=0;x.classList.remove('arm')});b._arm=1;b.classList.add('arm');flash('m1','Pieskaries vēlreiz, lai sāktu spēli no jauna ar '+n+' komandām.',3000);setTimeout(()=>{b._arm=0;b.classList.remove('arm')},3000);return;}
+  b._arm=0;b.classList.remove('arm');nT=n;newGame();});
 function clearMarks(){$$('#tl .m').forEach(m=>m.classList.remove('ok','wr'));}
 function pickMonth(c){if(stage!==1)return;const x=sel.x;const mm=+c.dataset.m;clearMarks();$('#tl').classList.remove('pick');
   const ok=x.m.includes(mm);if(ok){pts[turn]++;buildTeams();c.classList.add('ok');sel.month=mm;}

@@ -72,7 +72,7 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
 #info h3{font-family:Candara,Aptos,sans-serif;color:var(--zils);font-size:30px;margin:14px 0 6px}
 #info p,#info li{margin-bottom:6px}
 #info ul,#info ol{padding-left:28px}
-#info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:20px;padding:8px 22px;font-size:22px;font-weight:700;cursor:pointer}
+#info .x{position:sticky;top:0;float:right;background:var(--oranzs);color:#fff;border:none;border-radius:24px;padding:8px 24px;min-height:52px;font-size:22px;font-weight:700;cursor:pointer}
 .shake{animation:sh .4s}
 @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -202,7 +202,7 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
 
     <p><b>Sagatavošana.</b> Izdrukājiet failu „Staciju kartītes” (viens komplekts). Izvietojiet klasē četras stacijas (A, B, C, D) uz četriem galdiem. Sadaliet klasi četrās grupās.</p>
     <p><b>Kā strādāt.</b> Cilnē „Stacijas” redzams, kura grupa strādā kurā stacijā. Pieskarieties stacijai, lai tāfelē parādītu tās uzdevumu. Kad grupas ir pabeigušas, nospiediet „Nākamā maiņa”, un katra grupa pāriet uz nākamo staciju. Taimeri var ieslēgt (3–6 minūtes) vai atstāt izslēgtu – tempu nosaka skolotājs. Taimerim nav skaņas.</p>
-    <p><b>Pārbaude.</b> Pēc visām maiņām atveriet cilni „Pārbaude” un kopā ar klasi salīdziniet katras stacijas atbildes. Stacijā D katra grupa izvēlas vienu pantomīmu, un pārbaudes cilnes sadaļā „Pantomīma” to parāda visai klasei. Klase min, un skolotājs atver kartīti.</p>
+    <p><b>Pārbaude.</b> Pēc visām maiņām atveriet cilni „Pārbaude” un kopā ar klasi salīdziniet katras stacijas atbildes. Poga „Sākt no jauna” sagatavo rīku nākamajai klasei: aizver atbildes un sāk maiņas no 1. maiņas. Stacijā D katra grupa izvēlas vienu pantomīmu, un pārbaudes cilnes sadaļā „Pantomīma” to parāda visai klasei. Klase min, un skolotājs atver kartīti.</p>
     <h3>Stacijas</h3>
     <ol>
       <li><b>A. Labs skatītājs</b> – 8 attēlu kartītes un kartītes 👍 un 👎.</li>
@@ -330,7 +330,7 @@ function openAll(){if(cv===0)document.querySelectorAll('.ca').forEach((d,k)=>d.c
   if(cv===1)document.querySelectorAll('.evc').forEach((d,k)=>openB(d,B[k]));
   if(cv===2)nextC();
   if(cv===3)document.querySelectorAll('.cd').forEach(d=>d.classList.add('open'));}
-function resetCheck(){buildCheck();document.getElementById('bAll').disabled=false;}
+function resetCheck(){buildCheck();document.getElementById('bAll').disabled=false;rnd=0;buildSt();resetClock();}
 buildCheck();showCv(0);
 function onTab(n){document.getElementById('c0').style.display=n?'none':'flex';document.getElementById('c1').style.display=n?'flex':'none';}
 
