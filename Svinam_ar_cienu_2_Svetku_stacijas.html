@@ -62,6 +62,8 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
 #scard .go:active{transform:translateY(3px);box-shadow:0 3px 0 #5a1420}
 #scard .kl{display:inline-block;background:#fff;color:var(--zils);border:3px solid var(--zelts);border-radius:30px;padding:2px 26px;font-size:24px;font-weight:700;margin-bottom:16px}
 #startFs{position:absolute;right:24px;bottom:13px;z-index:45}
+#againBtn{position:absolute;left:24px;bottom:13px;z-index:45;height:52px;padding:0 24px;border-radius:26px;border:3px solid var(--zelts);background:rgba(0,0,0,.35);color:#F3E6C8;font-size:22px;font-weight:700;cursor:pointer}
+#againBtn:hover{background:rgba(200,162,76,.3)}
 #start .fsBtn{background:rgba(0,0,0,.35);color:#F3E6C8;border-color:var(--zelts)}
 /* skolotājam */
 #info{position:absolute;inset:0;background:rgba(42,13,18,.6);display:none;z-index:60}
@@ -190,6 +192,7 @@ h2{font-size:50px;color:var(--zils);line-height:1.05;margin-bottom:6px}
     </div>
     <div class="curt" id="curtL"></div><div class="curt" id="curtR"></div>
     <div id="valance"></div>
+    <button id="againBtn" onclick="openCurtain()" title="Vēlreiz atvērt aizkaru">↻ Vēlreiz</button>
     <div id="startFs"><button class="fsBtn" onclick="toggleFs()"></button></div>
   </section>
 
@@ -228,9 +231,10 @@ document.addEventListener('fullscreenchange',fsLabel);fsLabel();
 function showInfo(v){document.getElementById('info').classList.toggle('on',v);}
 /* SĀKUMEKRĀNS: zelta aizkars, gaismas stars un spīdumi */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function openCurtain(){const s=document.getElementById('start');s.classList.remove('open');void s.offsetWidth;
-  if(RM){s.querySelectorAll('.curt').forEach(c=>c.style.transition='none');s.classList.add('open');return;}
-  setTimeout(()=>s.classList.add('open'),500);}
+function openCurtain(){const s=document.getElementById('start');const cs=s.querySelectorAll('.curt');
+  cs.forEach(c=>c.style.transition='none');s.classList.remove('open');void s.offsetWidth;
+  if(RM){s.classList.add('open');return;}
+  cs.forEach(c=>c.style.transition='');setTimeout(()=>s.classList.add('open'),400);}
 function startTool(){document.getElementById('start').classList.add('hide');if(window.onStart)onStart();}
 function toStart(){const s=document.getElementById('start');s.classList.remove('hide');openCurtain();}
 (function(){const c=document.getElementById('spark'),x=c.getContext('2d');const P=[];

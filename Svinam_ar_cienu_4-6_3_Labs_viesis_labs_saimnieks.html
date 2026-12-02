@@ -86,6 +86,7 @@ h2{font-size:50px;color:var(--zils);margin-bottom:4px;line-height:1.05}
 #s0.open #curtL{transform:translateX(-100%)}#s0.open #curtR{transform:translateX(100%)}
 #valance{position:absolute;left:0;right:0;top:0;height:40px;z-index:6;background:repeating-linear-gradient(90deg,#8a6527 0,#e9cf86 30px,#8a6527 60px);border-bottom:4px solid #5a3f14;box-shadow:0 8px 18px rgba(0,0,0,.5);transition:transform 1.2s ease 1.6s}
 #s0.open #valance{transform:translateY(-110%)}
+#s0.nt .curt,#s0.nt #valance{transition:none!important}
 #again{position:absolute;right:40px;bottom:26px;z-index:7;background:none;color:#8E2A38;border:2px solid var(--zelts);border-radius:20px;padding:6px 16px;font:700 19px Candara,Aptos,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.curt,#valance{transition:none}}
 /* skolotājam */
@@ -256,7 +257,7 @@ function fsLabel(){const on=!!document.fullscreenElement;$('#fsBtn').innerHTML=(
 function toggleFs(){if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||function(){}).call(document.documentElement);}
 document.addEventListener('fullscreenchange',()=>{fsLabel();setTimeout(fit,60);});fsLabel();
 /* sākuma efekts: zelta aizkars un spīdumi */
-function openCurtain(){const s=$('#s0');s.classList.remove('open');void s.offsetWidth;setTimeout(()=>s.classList.add('open'),500);}
+function openCurtain(){const s=$('#s0');clearTimeout(window._ct);s.classList.add('nt');s.classList.remove('open');void s.offsetWidth;s.classList.remove('nt');window._ct=setTimeout(()=>s.classList.add('open'),400);}
 (function(){const c=$('#spark'),x=c.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const P=[];
  for(let i=0;i<110;i++)P.push({x:Math.random()*1010,y:Math.random()*724,r:2+Math.random()*9,vy:.15+Math.random()*.5,vx:(Math.random()-.5)*.25,a:Math.random()*6.28,s:.01+Math.random()*.03});
  let last=0;
